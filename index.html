@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NN Real Estate — Upravljanje kratkoročnim najmom u Sarajevu</title>
+  <meta name="description" content="NN Real Estate vodi oglase, goste, čišćenje i obračun za vlasnike apartmana u Sarajevu. Provizija za upravljanje je 30%. Razgovarajmo o vašem apartmanu.">
+  <meta name="theme-color" content="#24392F">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="bs_BA">
+  <meta property="og:title" content="NN Real Estate — Vaš apartman. Mi vodimo najam.">
+  <meta property="og:description" content="Lokalni tim za upravljanje kratkoročnim najmom u Sarajevu. Airbnb, Booking.com i direktne rezervacije. Provizija 30%.">
+  <meta property="og:image" content="assets/photos/hero-sarajevo.jpg">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="#pocetak" aria-label="NN Real Estate — početak">
+        <img class="brand-mark" src="assets/logo-mark.svg" width="42" height="42" alt="">
+        <span class="brand-wordmark">
+          <span class="brand-name">NN</span>
+          <span class="brand-sub">Real Estate</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Glavna navigacija">
+        <a class="nav-link" href="#usluge">Usluge</a>
+        <a class="nav-link" href="#provizija">Provizija</a>
+        <a class="nav-link" href="#izvjestaj">Izvještaj</a>
+        <a class="nav-link" href="#mines">MiNeSi</a>
+        <button type="button" class="btn btn-primary btn-header" data-open-inquiry data-source="header">Razgovarajmo o apartmanu</button>
+      </nav>
+
+      <button type="button" class="btn btn-ghost menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-haspopup="true">
+        Meni
+      </button>
+    </div>
+
+    <div class="menu-popover" id="mobile-menu" data-menu hidden>
+      <nav aria-label="Mobilni meni">
+        <a href="#usluge" data-menu-link>Usluge</a>
+        <a href="#provizija" data-menu-link>Provizija</a>
+        <a href="#izvjestaj" data-menu-link>Izvještaj</a>
+        <a href="#mines" data-menu-link>MiNeSi</a>
+        <button type="button" class="btn btn-primary btn-block" data-open-inquiry data-source="mobile-menu">Razgovarajmo o apartmanu</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+    <section class="hero" id="pocetak" data-hero>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-reveal" data-hero-item style="--d:0">Upravljanje kratkoročnim najmom · Sarajevo</p>
+          <h1 class="hero-title" aria-label="Vaš apartman. Mi vodimo najam.">
+            <span class="hero-line hero-reveal" data-hero-item style="--d:1"><span class="hero-line-inner">Vaš apartman.</span></span>
+            <span class="hero-line hero-reveal" data-hero-item style="--d:2"><span class="hero-line-inner">Mi vodimo najam.</span></span>
+          </h1>
+          <p class="lede hero-reveal" data-hero-item style="--d:3">Od oglasa i cijena do gostiju, čišćenja i obračuna. Vodimo vaš apartman na Airbnb-u, Booking.com-u i kroz direktne rezervacije.</p>
+          <div class="hero-actions hero-reveal" data-hero-item style="--d:4">
+            <button type="button" class="btn btn-primary" data-open-inquiry data-source="hero" data-hero-cta>Razgovarajmo o apartmanu</button>
+            <a class="btn btn-secondary" href="#kako-pocinjemo">Pogledajte kako radimo</a>
+          </div>
+          <p class="location-chip hero-reveal" data-hero-item style="--d:5">
+            <span class="location-dot" aria-hidden="true"></span>
+            Sarajevo, Bosna i Hercegovina
+          </p>
+        </div>
+
+        <div class="hero-visual hero-reveal" data-hero-item style="--d:3">
+          <figure class="hero-media">
+            <div class="hero-media-frame">
+              <img
+                src="assets/photos/hero-sarajevo.jpg"
+                width="1600"
+                height="900"
+                alt="Panorama Sarajeva u toplom kasnopodnevnom svjetlu, krovovi i brda."
+                fetchpriority="high"
+                decoding="async">
+            </div>
+            <figcaption class="visually-hidden">Ilustrativna fotografija Sarajeva.</figcaption>
+          </figure>
+          <div class="hero-float-badge hero-reveal" data-hero-item style="--d:6" role="note">
+            <span class="hero-float-label">Provizija</span>
+            <strong>30%</strong>
+            <span class="hero-float-sub">za upravljanje</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="channels band-surface" aria-labelledby="channels-title" data-reveal>
+      <div class="shell channels-inner">
+        <div class="editorial-sep" aria-hidden="true"></div>
+        <h2 id="channels-title" class="section-kicker">Kanali rezervacija</h2>
+        <ul class="channel-row">
+          <li>
+            <img class="channel-logo channel-logo-airbnb" src="assets/logos/airbnb-wordmark.svg" width="120" height="40" alt="Airbnb" loading="lazy" decoding="async">
+          </li>
+          <li class="channel-dot" aria-hidden="true"></li>
+          <li>
+            <img class="channel-logo channel-logo-booking" src="assets/logos/booking-wordmark.svg" width="160" height="28" alt="Booking.com" loading="lazy" decoding="async">
+          </li>
+          <li class="channel-dot" aria-hidden="true"></li>
+          <li><span class="channel-name channel-name-direct">Direktne rezervacije</span></li>
+        </ul>
+        <p class="channels-note">Ovo su kanali na kojima vodimo rezervacije — ne službeni partneri. Logotipi pripadaju njihovim vlasnicima.</p>
+      </div>
+    </section>
+
+    <section class="services section band-cream" id="usluge" aria-labelledby="usluge-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">01</p>
+          <p class="eyebrow">Usluge</p>
+          <h2 id="usluge-title">Od oglasa do odlaska gosta.</h2>
+          <p>Preuzimamo svakodnevni rad oko rezervacija, gostiju i brige o apartmanu. Ključne oblasti rada vidite odmah; detalje možete pregledati po grupi.</p>
+        </header>
+
+        <div class="services-overview" aria-label="Pregled usluga" data-reveal>
+          <article class="service-card" data-service-preview="rezervacije">
+            <span class="service-num" aria-hidden="true">01</span>
+            <h3>Rezervacije</h3>
+            <p>Oglasi, cijene, kalendar i tri kanala rezervacija.</p>
+          </article>
+          <article class="service-card" data-service-preview="gosti">
+            <span class="service-num" aria-hidden="true">02</span>
+            <h3>Gosti</h3>
+            <p>Poruke, dolazak i podrška tokom boravka.</p>
+          </article>
+          <article class="service-card" data-service-preview="briga">
+            <span class="service-num" aria-hidden="true">03</span>
+            <h3>Briga o apartmanu</h3>
+            <p>Čišćenje, posteljina i koordinacija kvarova.</p>
+          </article>
+        </div>
+
+        <div class="services-detail" data-reveal>
+          <div class="segmented" data-services role="tablist" aria-label="Detalji usluga">
+            <button type="button" role="tab" id="tab-rezervacije" aria-controls="panel-rezervacije" aria-selected="true" tabindex="0" data-tab="rezervacije">Rezervacije</button>
+            <button type="button" role="tab" id="tab-gosti" aria-controls="panel-gosti" aria-selected="false" tabindex="-1" data-tab="gosti">Gosti</button>
+            <button type="button" role="tab" id="tab-briga" aria-controls="panel-briga" aria-selected="false" tabindex="-1" data-tab="briga">Briga o apartmanu</button>
+          </div>
+
+          <div class="service-panels">
+            <div class="service-panel is-active" role="tabpanel" id="panel-rezervacije" aria-labelledby="tab-rezervacije" data-panel="rezervacije">
+              <p>Postavljamo i održavamo oglase, usklađujemo cijene i kalendar te pratimo rezervacije na Airbnb-u, Booking.com-u i kroz direktne upite.</p>
+              <ul>
+                <li>Priprema i ažuriranje oglasa</li>
+                <li>Usklađivanje cijena i dostupnosti</li>
+                <li>Praćenje rezervacija na sva tri kanala</li>
+              </ul>
+            </div>
+            <div class="service-panel" role="tabpanel" id="panel-gosti" aria-labelledby="tab-gosti" data-panel="gosti" hidden>
+              <p>Komuniciramo s gostima od prvog upita do odlaska: odgovaramo na poruke, šaljemo upute za dolazak i pružamo podršku tokom boravka.</p>
+              <ul>
+                <li>Odgovori na poruke i pitanja</li>
+                <li>Upute za dolazak i boravak</li>
+                <li>Podrška tokom boravka</li>
+              </ul>
+            </div>
+            <div class="service-panel" role="tabpanel" id="panel-briga" aria-labelledby="tab-briga" data-panel="briga" hidden>
+              <p>Koordiniramo čišćenje, posteljinu i rješavanje kvarova kako apartman bude spreman za sljedeće goste.</p>
+              <ul>
+                <li>Organizacija čišćenja između boravaka</li>
+                <li>Koordinacija posteljine i potrošnog materijala</li>
+                <li>Dogovor rješavanja prijavljenih kvarova</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section band-surface" id="kako-pocinjemo" aria-labelledby="proces-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">02</p>
+          <p class="eyebrow">Proces</p>
+          <h2 id="proces-title">Kako počinjemo</h2>
+          <p>Tri jasna koraka prije nego preuzmemo svakodnevno upravljanje.</p>
+        </header>
+
+        <ol class="process-steps" data-process>
+          <li class="process-step" data-reveal data-process-step>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-body">
+              <h3>Upoznamo apartman</h3>
+              <p>Pregledamo prostor, fotografije, postojeće oglase i kako želite da apartman radi.</p>
+            </div>
+          </li>
+          <li class="process-step" data-reveal data-process-step>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-body">
+              <h3>Dogovorimo uslugu i obračun</h3>
+              <p>Prije početka dogovaramo obuhvat usluge, osnovicu za proviziju i način tretmana naknada i troškova.</p>
+            </div>
+          </li>
+          <li class="process-step" data-reveal data-process-step>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div class="step-body">
+              <h3>Preuzimamo svakodnevno upravljanje</h3>
+              <p>Vodimo oglase, rezervacije, goste, operativu i izvještavanje — vi imate jasan pregled.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="commission section section-dark" id="provizija" aria-labelledby="provizija-title" data-reveal>
+      <div class="commission-texture" aria-hidden="true"></div>
+      <div class="shell commission-grid">
+        <div class="commission-hero-num" aria-hidden="true" data-commission-num>
+          <span>30%</span>
+        </div>
+        <div class="commission-copy">
+          <p class="eyebrow eyebrow-on-dark">Provizija</p>
+          <h2 id="provizija-title">Provizija za upravljanje</h2>
+          <div class="commission-rule" aria-hidden="true"></div>
+          <p>Prije početka saradnje jasno dogovaramo na koji se iznos obračunava provizija, šta je obuhvaćeno i kako se tretiraju naknade platformi i dodatni troškovi.</p>
+          <button type="button" class="link-popover" data-commission-trigger aria-expanded="false" aria-controls="commission-popover">
+            Kako se obračunava?
+          </button>
+          <div class="popover" id="commission-popover" data-commission-popover hidden role="dialog" aria-labelledby="commission-popover-title">
+            <h3 id="commission-popover-title">Šta razlikujemo pri obračunu</h3>
+            <ul>
+              <li><strong>Osnovica</strong> — iznos na koji se obračunava naša provizija; dogovara se prije početka.</li>
+              <li><strong>Naknade platformi</strong> — naknade Airbnb-a ili Booking.com-a, gdje se primjenjuju; način tretmana dogovaramo unaprijed.</li>
+              <li><strong>Provizija agencije</strong> — 30% za upravljanje, na dogovorenu osnovicu.</li>
+            </ul>
+            <p>Ne prikazujemo primjer isplate dok osnovica nije potvrđena za vaš apartman.</p>
+            <button type="button" class="btn btn-ghost btn-small" data-commission-close>Zatvori</button>
+          </div>
+          <div class="commission-inline" data-commission-inline hidden>
+            <h3>Šta razlikujemo pri obračunu</h3>
+            <ul>
+              <li><strong>Osnovica</strong> — iznos na koji se obračunava naša provizija; dogovara se prije početka.</li>
+              <li><strong>Naknade platformi</strong> — naknade Airbnb-a ili Booking.com-a, gdje se primjenjuju; način tretmana dogovaramo unaprijed.</li>
+              <li><strong>Provizija agencije</strong> — 30% za upravljanje, na dogovorenu osnovicu.</li>
+            </ul>
+            <p>Ne prikazujemo primjer isplate dok osnovica nije potvrđena za vaš apartman.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="report section band-cream" id="izvjestaj" aria-labelledby="izvjestaj-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">03</p>
+          <p class="eyebrow">Izvještaj</p>
+          <h2 id="izvjestaj-title">Znate šta je rezervisano i kako je izračunata isplata.</h2>
+          <p>Na kraju perioda dobijate pregled rezervacija, naknada, provizije, troškova i iznosa za isplatu. Ispod je struktura izvještaja — bez izmišljenih brojeva.</p>
+        </header>
+
+        <div class="report-card" aria-labelledby="report-sample-title" data-reveal>
+          <div class="report-card-top">
+            <div>
+              <p class="report-doc-label">NN Real Estate · Periodični pregled</p>
+              <h3 id="report-sample-title">Struktura periodičnog izvještaja</h3>
+            </div>
+            <span class="badge">Primjer izvještaja</span>
+          </div>
+          <p class="report-demo-note">Ilustrativni pregled strukture. Ovo nije povezano s stvarnim podacima objekata.</p>
+
+          <div class="report-filters" role="group" aria-label="Filter kanala u primjeru">
+            <button type="button" class="chip is-selected" data-report-filter="all" aria-pressed="true">Svi</button>
+            <button type="button" class="chip" data-report-filter="airbnb" aria-pressed="false">Airbnb</button>
+            <button type="button" class="chip" data-report-filter="booking" aria-pressed="false">Booking.com</button>
+            <button type="button" class="chip" data-report-filter="direct" aria-pressed="false">Direktno</button>
+          </div>
+
+          <div data-report-content>
+            <ul class="report-rows">
+              <li>
+                <span>Rezervacije i prihodi po kanalu</span>
+                <span class="report-placeholder">Prikazuje se po dogovoru</span>
+              </li>
+              <li>
+                <span>Naknade platformi, gdje su primjenjive</span>
+                <span class="report-placeholder">Evidentirano po kanalu</span>
+              </li>
+              <li>
+                <span>Provizija i evidentirani troškovi</span>
+                <span class="report-placeholder">Prema dogovoru</span>
+              </li>
+              <li class="report-total">
+                <span>Iznos za isplatu vlasniku</span>
+                <span class="report-placeholder">Nakon obračuna</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="empty-state" data-report-empty hidden>
+            <p>U ovom primjeru nema direktnih rezervacija.</p>
+            <button type="button" class="btn btn-secondary btn-small" data-report-reset>Prikaži sve kanale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="partner section band-cream" id="mines" aria-labelledby="partner-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">04</p>
+          <p class="eyebrow">Tehnološki partner</p>
+          <h2 id="partner-title">U partnerstvu s MiNeSi</h2>
+          <p>MiNeSi nam pruža tehnološku podršku za rezervacije, zadatke i izvještaje. Vaš kontakt ostaje naš tim NN Real Estate u Sarajevu — isti tim koji vodi apartman i brine o gostima.</p>
+        </header>
+
+        <div class="minesi-panel" data-reveal>
+          <div class="minesi-brand">
+            <img class="minesi-logo" src="assets/minesi-logo.png" width="520" height="180" alt="MiNeSi — Stay Smarter, Stay Synced" loading="lazy" decoding="async">
+            <p class="minesi-tagline">Stay Smarter · Stay Synced</p>
+            <p class="minesi-lead">Osnovno upravljanje radi NN Real Estate. MiNeSi StaySync je dodatna tehnološka podrška koju možete dogovoriti kao upsell — za jasniji digitalni pregled objekta, gostiju i izvještaja.</p>
+          </div>
+
+          <div class="minesi-upsell">
+            <h3>Šta MiNeSi nudi kao upsell</h3>
+            <p class="minesi-upsell-note">Opcionalno uz uslugu upravljanja. Obuhvat i cijenu dogovaramo prije aktivacije — ne prodajemo softver umjesto lokalnog tima.</p>
+            <ul class="minesi-features">
+              <li>
+                <strong>Rezervacije i kalendar</strong>
+                <span>Pregled rezervacija i dostupnosti po objektu, usklađen s radom kanala koje vodimo.</span>
+              </li>
+              <li>
+                <strong>Digitalni guidebook za goste</strong>
+                <span>Upute za dolazak, kućna pravila i lokalne informacije — bez dijeljenja osjetljivih pristupnih podataka u javnim linkovima.</span>
+              </li>
+              <li>
+                <strong>Poruke i komunikacija</strong>
+                <span>Organizacija komunikacije oko rezervacija kako tim u Sarajevu brže prati upite gostiju.</span>
+              </li>
+              <li>
+                <strong>Zadaci i operativa</strong>
+                <span>Pregled zadataka vezanih za čišćenje, pripremu i intervencije između boravaka.</span>
+              </li>
+              <li>
+                <strong>Izvještaji za vlasnika</strong>
+                <span>Struktura rezervacija, naknada, provizije i isplate — usklađena s dogovorom koji potvrđujemo unaprijed.</span>
+              </li>
+              <li>
+                <strong>Pregled objekata i jedinica</strong>
+                <span>Jedno mjesto za podatke o apartmanu koje koristi naš tim, a vama ostaje jasan uvid.</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-inquiry data-source="minesi-upsell">Pitajte za MiNeSi upsell</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery section band-cream" id="galerija" aria-labelledby="galerija-title">
+      <div class="shell">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">05</p>
+          <p class="eyebrow">Galerija</p>
+          <h2 id="galerija-title">Kako izgleda dobro pripremljen apartman</h2>
+          <p>Ilustrativni prikazi — nisu apartmani iz stvarnog portfolija NN Real Estate.</p>
+        </header>
+
+        <div class="carousel" data-carousel data-reveal>
+          <div class="carousel-viewport" data-carousel-track tabindex="0" aria-roledescription="karusel" aria-label="Galerija pripremljenog apartmana">
+            <figure class="carousel-slide is-active" data-slide>
+              <img src="assets/photos/apartment-living.jpg" width="1200" height="900" alt="Dnevni prostor apartmana s prirodnim svjetlom i pogledom prema gradu." loading="lazy" decoding="async">
+              <figcaption>
+                <span class="caption-index">01</span>
+                <span>Dnevni prostor</span>
+              </figcaption>
+            </figure>
+            <figure class="carousel-slide" data-slide hidden>
+              <img src="assets/photos/apartment-prep.jpg" width="1200" height="900" alt="Soba spremna za dolazak gosta s uredno namještenom posteljinom." loading="lazy" decoding="async">
+              <figcaption>
+                <span class="caption-index">02</span>
+                <span>Priprema za dolazak</span>
+              </figcaption>
+            </figure>
+            <figure class="carousel-slide" data-slide hidden>
+              <img src="assets/photos/apartment-detail.jpg" width="1200" height="900" alt="Detalji za goste: poslužavnik s šoljama i lokalnim vodičem." loading="lazy" decoding="async">
+              <figcaption>
+                <span class="caption-index">03</span>
+                <span>Detalji za goste</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="btn btn-ghost carousel-btn" data-carousel-prev aria-label="Prethodna slika">Prethodno</button>
+            <div class="carousel-dots" data-carousel-dots role="tablist" aria-label="Odabir slike"></div>
+            <button type="button" class="btn btn-ghost carousel-btn" data-carousel-next aria-label="Sljedeća slika">Sljedeće</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section band-surface" id="faq" aria-labelledby="faq-title">
+      <div class="shell narrow">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">06</p>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Česta pitanja</h2>
+        </header>
+        <div class="accordion" data-faq data-reveal>
+          <details>
+            <summary>Imam već oglase na Airbnb-u ili Booking.com-u. Možete li ih preuzeti?</summary>
+            <div class="faq-body">
+              <p>Da. Pregledamo postojeće oglase i dogovaramo kako ih preuzimamo i šta treba ažurirati prije početka saradnje.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Mogu li i dalje koristiti apartman za sebe?</summary>
+            <div class="faq-body">
+              <p>Da. Blokade za vlastito korištenje dogovaramo unaprijed i unosimo ih u kalendar kako se ne bi preklopile s rezervacijama.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Šta je s naknadama platformi?</summary>
+            <div class="faq-body">
+              <p>Naknade Airbnb-a i Booking.com-a, gdje se primjenjuju, tretiramo prema dogovoru koji potvrđujemo prije početka. Ne izjednačavamo ih automatski s našom provizijom.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Šta dobijam u izvještaju?</summary>
+            <div class="faq-body">
+              <p>Pregled rezervacija i prihoda po kanalu, naknada platformi gdje su primjenjive, provizije, evidentiranih troškova i iznosa za isplatu.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta section" id="kontakt" data-final-cta aria-labelledby="final-title" data-reveal>
+      <div class="shell">
+        <div class="final-inner">
+          <div class="final-decor" aria-hidden="true"></div>
+          <p class="eyebrow">Sljedeći korak</p>
+          <h2 id="final-title">Imate apartman u Sarajevu?</h2>
+          <p>Recite nam u kojem dijelu grada je i da li već iznajmljujete. Odgovaramo s konkretnim sljedećim korakom.</p>
+          <button type="button" class="btn btn-primary btn-large" data-open-inquiry data-source="final">Razgovarajmo o apartmanu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand-block">
+        <p class="footer-brand">NN Real Estate</p>
+        <p class="footer-place">Sarajevo</p>
+        <p class="footer-note">Kontakt ostavljate putem upita na ovoj stranici. Službeni email ili telefon bit će dodani kad budu potvrđeni.</p>
+      </div>
+      <nav aria-label="Podnožje">
+        <a href="#usluge">Usluge</a>
+        <a href="#provizija">Provizija</a>
+        <a href="#izvjestaj">Izvještaj</a>
+        <a href="#mines">MiNeSi</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button type="button" class="fab" data-fab hidden data-open-inquiry data-source="fab">
+    Pošalji upit
+  </button>
+
+  <div class="dialog-root" data-dialog-root hidden>
+    <div class="dialog-backdrop" data-dialog-backdrop></div>
+    <div
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inquiry-title"
+      data-dialog
+      tabindex="-1">
+      <div class="dialog-header">
+        <div>
+          <h2 id="inquiry-title">Razgovarajmo o apartmanu</h2>
+          <p class="dialog-step-label" data-step-label>Korak 1 od 2 · Apartman</p>
+        </div>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Zatvori">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="progress-ring-wrap" data-progress-wrap aria-hidden="false">
+        <svg class="progress-ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+          <circle class="progress-ring-bg" cx="24" cy="24" r="18"></circle>
+          <circle class="progress-ring-fg" data-progress-ring cx="24" cy="24" r="18"></circle>
+        </svg>
+        <span class="progress-ring-text" data-progress-text>1/2</span>
+      </div>
+
+      <ol class="stepper" data-stepper aria-label="Koraci forme">
+        <li class="is-active" data-stepper-item="1"><span>Apartman</span></li>
+        <li data-stepper-item="2"><span>Kontakt</span></li>
+      </ol>
+
+      <form class="inquiry-form" data-inquiry-form novalidate>
+        <div class="form-step is-active" data-form-step="1">
+          <div class="field">
+            <label for="neighborhood">Naselje ili dio grada <span class="req">*</span></label>
+            <input id="neighborhood" name="neighborhood" type="text" autocomplete="address-level2" required maxlength="120" placeholder="npr. Centar, Grbavica, Ilidža">
+            <p class="field-error" data-error-for="neighborhood" hidden></p>
+          </div>
+          <fieldset class="field">
+            <legend>Status oglasa <span class="req">*</span></legend>
+            <div class="chip-group" role="radiogroup" aria-label="Status oglasa">
+              <label class="chip chip-choice">
+                <input type="radio" name="listingStatus" value="not-renting" required>
+                <span>Još ne iznajmljujem</span>
+              </label>
+              <label class="chip chip-choice">
+                <input type="radio" name="listingStatus" value="already-renting">
+                <span>Već iznajmljujem</span>
+              </label>
+              <label class="chip chip-choice">
+                <input type="radio" name="listingStatus" value="preparing">
+                <span>Pripremam apartman</span>
+              </label>
+            </div>
+            <p class="field-error" data-error-for="listingStatus" hidden></p>
+          </fieldset>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-block" data-next-step>Nastavi</button>
+          </div>
+        </div>
+
+        <div class="form-step" data-form-step="2" hidden>
+          <div class="field">
+            <label for="ownerName">Ime <span class="req">*</span></label>
+            <input id="ownerName" name="ownerName" type="text" autocomplete="name" required maxlength="80">
+            <p class="field-error" data-error-for="ownerName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="ownerEmail">Email <span class="req">*</span></label>
+            <input id="ownerEmail" name="ownerEmail" type="email" autocomplete="email" required maxlength="120">
+            <p class="field-error" data-error-for="ownerEmail" hidden></p>
+          </div>
+          <div class="field">
+            <label for="note">Napomena <span class="optional">(opcionalno)</span></label>
+            <textarea id="note" name="note" rows="3" maxlength="500" placeholder="npr. broj soba, postojeći oglasi, pitanja"></textarea>
+          </div>
+          <div class="form-actions form-actions-split">
+            <button type="button" class="btn btn-secondary" data-prev-step>Nazad</button>
+            <button type="submit" class="btn btn-primary" data-submit-inquiry>Pripremi upit</button>
+          </div>
+          <p class="form-status" data-form-status hidden></p>
+        </div>
+
+        <div class="form-step" data-form-step="done" hidden>
+          <div class="inquiry-preview" data-inquiry-preview></div>
+          <div class="form-actions form-actions-split">
+            <button type="button" class="btn btn-primary" data-copy-inquiry>Kopiraj upit</button>
+            <a class="btn btn-secondary" data-mailto-inquiry hidden>Otvori u email aplikaciji</a>
+          </div>
+          <button type="button" class="btn btn-ghost btn-block" data-dialog-close>Zatvori</button>
+          <p class="form-note">Upit nije poslan automatski. Kopirajte ga ili otvorite u email aplikaciji kad službeni kontakt bude potvrđen.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" data-toast hidden role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
