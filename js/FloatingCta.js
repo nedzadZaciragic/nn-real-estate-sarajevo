@@ -1,7 +1,8 @@
 export class FloatingCta {
   constructor({ fab, heroCta, finalCta, isDialogOpen }) {
-    if (!fab || !heroCta || !finalCta) {
-      throw new Error("[FloatingCta] fab, heroCta and finalCta are required.");
+    this.heroCopy = document.querySelector(".hero-copy");
+    if (!fab || !heroCta || !finalCta || !this.heroCopy) {
+      throw new Error("[FloatingCta] fab, heroCta, finalCta and hero copy are required.");
     }
     this.fab = fab;
     this.heroCta = heroCta;
@@ -11,6 +12,7 @@ export class FloatingCta {
       threshold: 0.15
     });
     this.observer.observe(heroCta);
+    this.observer.observe(this.heroCopy);
     this.observer.observe(finalCta);
     this.update();
   }
@@ -20,7 +22,7 @@ export class FloatingCta {
       this.fab.hidden = true;
       return;
     }
-    const heroVisible = this.isInView(this.heroCta);
+    const heroVisible = this.isInView(this.heroCta) || this.isInView(this.heroCopy);
     const finalVisible = this.isInView(this.finalCta);
     const show = !heroVisible && !finalVisible && window.matchMedia("(max-width: 959px)").matches;
     this.fab.hidden = !show;

@@ -32,12 +32,15 @@ class NNRealEstateApp {
       inline: document.querySelector("[data-commission-inline]")
     });
 
-    this.report = new ReportDemo({
-      filters: document.querySelectorAll("[data-report-filter]"),
-      content: document.querySelector("[data-report-content]"),
-      empty: document.querySelector("[data-report-empty]"),
-      reset: document.querySelector("[data-report-reset]")
-    });
+    const reportContent = document.querySelector("[data-report-content]");
+    if (reportContent) {
+      this.report = new ReportDemo({
+        filters: document.querySelectorAll("[data-report-filter]"),
+        content: reportContent,
+        empty: document.querySelector("[data-report-empty]"),
+        reset: document.querySelector("[data-report-reset]")
+      });
+    }
 
     this.carousel = new GalleryCarousel(document.querySelector("[data-carousel]"));
 

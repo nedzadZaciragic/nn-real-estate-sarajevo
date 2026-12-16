@@ -223,7 +223,7 @@ export class InquiryDialog {
 
   buildInquiryText(payload) {
     const lines = [
-      "Upit za NN Real Estate",
+      "Upit za Novaire",
       "",
       `Ime: ${payload.ownerName}`,
       `Email: ${payload.ownerEmail}`,
@@ -251,7 +251,7 @@ export class InquiryDialog {
     if (!Config.isEndpointConfigured()) {
       this.preview.textContent = text;
       if (Config.isEmailConfigured()) {
-        const subject = encodeURIComponent("Upit za upravljanje apartmanom — NN Real Estate");
+        const subject = encodeURIComponent("Upit za upravljanje apartmanom — Novaire");
         const body = encodeURIComponent(text);
         this.mailtoLink.hidden = false;
         this.mailtoLink.href = `mailto:${Config.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
