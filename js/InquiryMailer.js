@@ -1,9 +1,13 @@
 export class InquiryMailer {
-  constructor(endpoint) {
+  constructor(endpoint, accessKey) {
     if (typeof endpoint !== "string" || endpoint.trim().length === 0) {
       throw new Error("[InquiryMailer] A form endpoint is required.");
     }
+    if (typeof accessKey !== "string" || accessKey.trim().length === 0) {
+      throw new Error("[InquiryMailer] A form access key is required.");
+    }
     this.endpoint = endpoint.trim();
+    this.accessKey = accessKey.trim();
   }
 
   async send(payload, inquiryText) {
@@ -19,11 +23,13 @@ export class InquiryMailer {
         Accept: "application/json"
       },
       body: JSON.stringify({
-        _subject: `Novaire upit — ${payload.ownerName}`,
-        _template: "table",
-        _captcha: "false",
-        _replyto: payload.ownerEmail,
-        _honey: payload.honey,
+        access_key: this.accessKey,
+        subject: `Novaire upit — ${payload.ownerName}`,
+        from_name: "Novaire",
+        email: payload.ownerEmail,
+        replyto: payload.ownerEmail,
+        botcheck: payload.honey.length > 0,
+        name: payload.ownerName,
         Ime: payload.ownerName,
         Email: payload.ownerEmail,
         Adresa: payload.address,
@@ -31,9 +37,10 @@ export class InquiryMailer {
         Koordinate: `${payload.lat}, ${payload.lon}`,
         Model: payload.cooperationModelLabel,
         Status: payload.listingStatusLabel,
-        Napomena: payload.note.length > 0 ? payload.note : "—",
+        Napomena: payload.note,
         Izvor: payload.source,
-        Upit: inquiryText
+        Upit: inquiryText,
+        message: inquiryText
       })
     });
 
@@ -44,11 +51,8 @@ export class InquiryMailer {
     const data = await response.json();
     console.log("[send] Mail endpoint response:", data);
 
-    if (data.success !== true && data.success !== "true") {
-      const detail = typeof data.message === "string" && data.message.length > 0
-        ? data.message
-        : "Mail endpoint rejected the inquiry.";
-      throw new Error(`[send] ${detail}`);
+    if (data.success !== true) {
+      throw new Error(`[send] Mail endpoint rejected the inquiry: ${JSON.stringify(data)}`);
     }
 
     return data;

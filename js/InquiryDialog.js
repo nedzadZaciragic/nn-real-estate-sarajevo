@@ -39,7 +39,7 @@ export class InquiryDialog {
     this.formStatus = root.querySelector("[data-form-status]");
     this.formNote = root.querySelector("[data-form-note]");
     this.locateButton = root.querySelector("[data-locate-address]");
-    this.mailer = new InquiryMailer(Config.FORM_ENDPOINT);
+    this.mailer = new InquiryMailer(Config.FORM_ENDPOINT, Config.FORM_ACCESS_KEY);
     this.addressMap = new AddressMap({
       mapElement: root.querySelector("[data-address-map]"),
       resultsElement: root.querySelector("[data-address-results]"),

@@ -160,6 +160,10 @@ button, input, textarea { font: inherit; }
 }
 
 /* Buttons */
+.btn[hidden] {
+  display: none !important;
+}
+
 .btn {
   appearance: none;
   border: 1px solid transparent;
