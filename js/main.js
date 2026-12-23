@@ -8,7 +8,7 @@ import { FloatingCta } from "./FloatingCta.js";
 import { InquiryDialog } from "./InquiryDialog.js";
 import { MotionSystem } from "./MotionSystem.js";
 
-class NNRealEstateApp {
+class NovaireApp {
   constructor() {
     this.motion = new MotionSystem();
     this.toast = new Toast(document.querySelector("[data-toast]"));
@@ -78,6 +78,6 @@ class NNRealEstateApp {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("[NNRealEstateApp] Initializing premium landing page.");
-  new NNRealEstateApp();
+  console.log("[NovaireApp] Initializing landing page.");
+  new NovaireApp();
 });

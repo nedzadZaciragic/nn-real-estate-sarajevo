@@ -1,9 +1,15 @@
 import { Config } from "./Config.js";
+import { AddressMap } from "./AddressMap.js";
 
 const STATUS_LABELS = {
   "not-renting": "Još ne iznajmljujem",
   "already-renting": "Već iznajmljujem",
   preparing: "Pripremam apartman"
+};
+
+const MODEL_LABELS = {
+  "model-30": "Model 1 · 30%",
+  "model-50": "Model 2 · 50/50"
 };
 
 export class InquiryDialog {
@@ -30,10 +36,17 @@ export class InquiryDialog {
     this.mailtoLink = root.querySelector("[data-mailto-inquiry]");
     this.submitButton = root.querySelector("[data-submit-inquiry]");
     this.formStatus = root.querySelector("[data-form-status]");
+    this.locateButton = root.querySelector("[data-locate-address]");
+    this.addressMap = new AddressMap({
+      mapElement: root.querySelector("[data-address-map]"),
+      resultsElement: root.querySelector("[data-address-results]"),
+      statusElement: root.querySelector("[data-address-status]")
+    });
     this.lastFocus = null;
     this.step = 1;
     this.source = "unknown";
     this.submitting = false;
+    this.locating = false;
 
     if (!this.dialog || !this.form || !this.steps[1] || !this.steps[2] || !this.steps.done) {
       throw new Error("[InquiryDialog] Incomplete dialog markup.");
@@ -55,6 +68,10 @@ export class InquiryDialog {
       this.submit();
     });
     this.copyButton.addEventListener("click", () => this.copyInquiry());
+    this.locateButton.addEventListener("click", () => this.locateAddress());
+    this.form.elements.address.addEventListener("input", () => {
+      this.addressMap.clearSelection();
+    });
     document.addEventListener("keydown", (event) => {
       if (this.root.hidden) {
         return;
@@ -89,6 +106,7 @@ export class InquiryDialog {
       if (first) {
         first.focus();
       }
+      this.addressMap.refresh();
     });
   }
 
@@ -149,7 +167,32 @@ export class InquiryDialog {
 
   goPrev() {
     this.showStep(1);
-    this.form.elements.neighborhood.focus();
+    this.form.elements.address.focus();
+    this.addressMap.refresh();
+  }
+
+  async locateAddress() {
+    const address = this.form.elements.address.value.trim();
+    if (!address) {
+      this.setError("address", "Unesite tačnu adresu apartmana.");
+      return;
+    }
+    if (this.locating) {
+      return;
+    }
+    this.locating = true;
+    this.locateButton.disabled = true;
+    try {
+      await this.addressMap.locate(address);
+    } catch (error) {
+      console.error("[locateAddress]", error);
+      this.setError("address", "Adresa nije mogla biti prikazana na mapi.");
+      this.locating = false;
+      this.locateButton.disabled = false;
+      throw error;
+    }
+    this.locating = false;
+    this.locateButton.disabled = false;
   }
 
   clearErrors() {
@@ -179,10 +222,19 @@ export class InquiryDialog {
     this.clearErrors();
     let ok = true;
     if (step === 1) {
-      const neighborhood = this.form.elements.neighborhood.value.trim();
+      const address = this.form.elements.address.value.trim();
+      const model = this.form.elements.cooperationModel.value;
       const status = this.form.elements.listingStatus.value;
-      if (!neighborhood) {
-        this.setError("neighborhood", "Unesite naselje ili dio grada.");
+      const selection = this.addressMap.getSelection();
+      if (!address) {
+        this.setError("address", "Unesite tačnu adresu apartmana.");
+        ok = false;
+      } else if (!selection || selection.query !== address) {
+        this.setError("address", "Prikažite adresu na mapi i potvrdite lokaciju.");
+        ok = false;
+      }
+      if (!model) {
+        this.setError("cooperationModel", "Odaberite model saradnje.");
         ok = false;
       }
       if (!status) {
@@ -210,8 +262,18 @@ export class InquiryDialog {
 
   getPayload() {
     const status = this.form.elements.listingStatus.value;
+    const model = this.form.elements.cooperationModel.value;
+    const selection = this.addressMap.getSelection();
+    if (!selection) {
+      throw new Error("[getPayload] Address is not marked on the map.");
+    }
     return {
-      neighborhood: this.form.elements.neighborhood.value.trim(),
+      address: this.form.elements.address.value.trim(),
+      mapLabel: selection.label,
+      lat: selection.lat,
+      lon: selection.lon,
+      cooperationModel: model,
+      cooperationModelLabel: MODEL_LABELS[model],
       listingStatus: status,
       listingStatusLabel: STATUS_LABELS[status],
       ownerName: this.form.elements.ownerName.value.trim(),
@@ -227,7 +289,10 @@ export class InquiryDialog {
       "",
       `Ime: ${payload.ownerName}`,
       `Email: ${payload.ownerEmail}`,
-      `Naselje / dio grada: ${payload.neighborhood}`,
+      `Adresa: ${payload.address}`,
+      `Lokacija na mapi: ${payload.mapLabel}`,
+      `Koordinate: ${payload.lat}, ${payload.lon}`,
+      `Model: ${payload.cooperationModelLabel}`,
       `Status: ${payload.listingStatusLabel}`
     ];
     if (payload.note) {
