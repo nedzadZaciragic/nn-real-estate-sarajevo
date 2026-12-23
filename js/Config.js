@@ -1,12 +1,15 @@
 /**
- * Site configuration. Leave endpoint/email empty until confirmed.
+ * Site configuration for the public inquiry form.
  */
 export class Config {
-  static FORM_ENDPOINT = "";
+  static FORM_ENDPOINT = "https://formsubmit.co/ajax/nedzadzaciragic7@gmail.com";
   static CONTACT_EMAIL = "";
 
   static isEndpointConfigured() {
-    return typeof Config.FORM_ENDPOINT === "string" && Config.FORM_ENDPOINT.trim().length > 0;
+    if (typeof Config.FORM_ENDPOINT !== "string" || Config.FORM_ENDPOINT.trim().length === 0) {
+      throw new Error("[isEndpointConfigured] FORM_ENDPOINT is missing.");
+    }
+    return true;
   }
 
   static isEmailConfigured() {

@@ -405,6 +405,7 @@
       </ol>
 
       <form class="inquiry-form" data-inquiry-form novalidate>
+        <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-step is-active" data-form-step="1">
           <div class="field">
             <label for="address">Tačna adresa apartmana <span class="req">*</span></label>
@@ -471,7 +472,7 @@
           </div>
           <div class="form-actions form-actions-split">
             <button type="button" class="btn btn-secondary" data-prev-step>Nazad</button>
-            <button type="submit" class="btn btn-primary" data-submit-inquiry>Pripremi upit</button>
+            <button type="submit" class="btn btn-primary" data-submit-inquiry>Pošalji upit</button>
           </div>
           <p class="form-status" data-form-status hidden></p>
         </div>
@@ -483,7 +484,7 @@
             <a class="btn btn-secondary" data-mailto-inquiry hidden>Otvori u email aplikaciji</a>
           </div>
           <button type="button" class="btn btn-ghost btn-block" data-dialog-close>Zatvori</button>
-          <p class="form-note">Upit nije poslan automatski. Kopirajte ga ili otvorite u email aplikaciji kad službeni kontakt bude potvrđen.</p>
+          <p class="form-note" data-form-note>Upit je poslan. Javit ćemo vam se na uneseni email.</p>
         </div>
       </form>
     </div>

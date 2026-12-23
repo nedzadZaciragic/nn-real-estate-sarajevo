@@ -1,5 +1,6 @@
 import { Config } from "./Config.js";
 import { AddressMap } from "./AddressMap.js";
+import { InquiryMailer } from "./InquiryMailer.js";
 
 const STATUS_LABELS = {
   "not-renting": "Još ne iznajmljujem",
@@ -36,7 +37,9 @@ export class InquiryDialog {
     this.mailtoLink = root.querySelector("[data-mailto-inquiry]");
     this.submitButton = root.querySelector("[data-submit-inquiry]");
     this.formStatus = root.querySelector("[data-form-status]");
+    this.formNote = root.querySelector("[data-form-note]");
     this.locateButton = root.querySelector("[data-locate-address]");
+    this.mailer = new InquiryMailer(Config.FORM_ENDPOINT);
     this.addressMap = new AddressMap({
       mapElement: root.querySelector("[data-address-map]"),
       resultsElement: root.querySelector("[data-address-results]"),
@@ -48,7 +51,7 @@ export class InquiryDialog {
     this.submitting = false;
     this.locating = false;
 
-    if (!this.dialog || !this.form || !this.steps[1] || !this.steps[2] || !this.steps.done) {
+    if (!this.dialog || !this.form || !this.steps[1] || !this.steps[2] || !this.steps.done || !this.formNote) {
       throw new Error("[InquiryDialog] Incomplete dialog markup.");
     }
 
@@ -87,11 +90,8 @@ export class InquiryDialog {
   }
 
   syncSubmitLabel() {
-    if (Config.isEndpointConfigured()) {
-      this.submitButton.textContent = "Pošalji upit";
-    } else {
-      this.submitButton.textContent = "Pripremi upit";
-    }
+    Config.isEndpointConfigured();
+    this.submitButton.textContent = "Pošalji upit";
   }
 
   open(source = "unknown", opener = null) {
@@ -279,6 +279,7 @@ export class InquiryDialog {
       ownerName: this.form.elements.ownerName.value.trim(),
       ownerEmail: this.form.elements.ownerEmail.value.trim(),
       note: this.form.elements.note.value.trim(),
+      honey: this.form.elements._honey.value.trim(),
       source: this.source
     };
   }
@@ -313,42 +314,21 @@ export class InquiryDialog {
     const payload = this.getPayload();
     const text = this.buildInquiryText(payload);
 
-    if (!Config.isEndpointConfigured()) {
-      this.preview.textContent = text;
-      if (Config.isEmailConfigured()) {
-        const subject = encodeURIComponent("Upit za upravljanje apartmanom — Novaire");
-        const body = encodeURIComponent(text);
-        this.mailtoLink.hidden = false;
-        this.mailtoLink.href = `mailto:${Config.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      } else {
-        this.mailtoLink.hidden = true;
-        this.mailtoLink.removeAttribute("href");
-      }
-      this.showStep("done");
-      return;
-    }
-
     this.submitting = true;
     this.submitButton.disabled = true;
     this.submitButton.textContent = "Šaljem…";
     try {
-      const response = await fetch(Config.FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!response.ok) {
-        throw new Error(`[InquiryDialog] Endpoint returned ${response.status}.`);
-      }
-      this.preview.innerHTML = "<p><strong>Upit je zaprimljen.</strong></p><p>Javit ćemo vam se na uneseni email.</p>";
+      await this.mailer.send(payload, text);
+      this.preview.innerHTML = "<p><strong>Upit je poslan.</strong></p><p>Javit ćemo vam se na uneseni email.</p>";
       this.copyButton.hidden = true;
       this.mailtoLink.hidden = true;
+      this.formNote.textContent = "Upit je stigao na email Novaire tima.";
       this.showStep("done");
-      this.toast.show("Upit je zaprimljen");
+      this.toast.show("Upit je poslan");
     } catch (error) {
-      console.error(error);
+      console.error("[submit]", error);
       this.formStatus.hidden = false;
-      this.formStatus.textContent = "Slanje nije uspjelo. Provjerite vezu ili pokušajte kasnije.";
+      this.formStatus.textContent = error.message;
       this.submitButton.disabled = false;
       this.syncSubmitLabel();
       this.submitting = false;
@@ -371,7 +351,7 @@ export class InquiryDialog {
   trapFocus(event) {
     const focusable = Array.from(
       this.dialog.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')
-    ).filter((el) => !el.hasAttribute("hidden") && el.offsetParent !== null);
+    ).filter((el) => !el.hasAttribute("hidden") && el.offsetParent !== null && el.tabIndex !== -1);
     if (focusable.length === 0) {
       return;
     }
